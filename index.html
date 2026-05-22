@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Productivity Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER: Greeting & Clock -->
+        <header class="dashboard-header">
+            <div class="greeting-container">
+                <h1 id="greeting-text">Good Morning, Productive User!</h1>
+                <div class="name-wrapper">
+                    <!-- pencil icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    <input type="text" id="username-input"
+                           placeholder="Enter your name…"
+                           title="Click to change your name"
+                           aria-label="Your name">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div id="clock-container">
+                    <p id="digital-clock">00:00:00</p>
+                    <p id="date-display">Saturday, May 23, 2026</p>
+                </div>
+                <button id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="toggle-icon">🌙</span>
+                    <span class="toggle-label">Dark</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <!-- PANE 1: Focus Timer -->
+            <section class="card timer-section">
+                <h2>Focus Timer</h2>
+
+                <div class="timer-presets">
+                    <button class="btn btn-preset active" data-minutes="25">25 min</button>
+                    <button class="btn btn-preset" data-minutes="50">50 min</button>
+                    <button class="btn btn-preset" data-minutes="15">15 min</button>
+                </div>
+
+                <!-- SVG progress ring -->
+                <div class="timer-ring-wrapper">
+                    <svg class="timer-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+                        <circle class="timer-ring-bg" cx="80" cy="80" r="68"/>
+                        <circle class="timer-ring-progress" id="timer-ring-progress"
+                                cx="80" cy="80" r="68"/>
+                    </svg>
+                    <div class="timer-display" id="timer-display">25:00</div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="btn-start" class="btn btn-success">▶ Start</button>
+                    <button id="btn-stop"  class="btn btn-warning" disabled>⏸ Stop</button>
+                    <button id="btn-reset" class="btn btn-danger">↺ Reset</button>
+                </div>
+            </section>
+
+            <!-- PANE 2: To-Do List -->
+            <section class="card todo-section">
+                <h2>To-Do List</h2>
+                <form id="todo-form" class="todo-form">
+                    <input type="text" id="todo-input" placeholder="Add a new task…" required>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+                <p id="todo-error" class="error-message"></p>
+                <ul id="todo-list" class="todo-list"></ul>
+            </section>
+
+            <!-- PANE 3: Quick Links -->
+            <section class="card links-section">
+                <h2>Quick Links</h2>
+                <form id="link-form" class="link-form">
+                    <input type="text" id="link-name" placeholder="Site name" required>
+                    <input type="url"  id="link-url"  placeholder="https://example.com" required>
+                    <button type="submit" class="btn btn-primary">Save Link</button>
+                </form>
+                <div id="links-container" class="links-container"></div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
